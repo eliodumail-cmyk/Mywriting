@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>手写落章 · A4</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <main class="stage">
+    <header class="toolbar">
+      <div class="brand"><b>手写落章</b><span>A4 · 300dpi</span></div>
+      <div class="actions">
+        <button id="undoBtn" class="ghost" title="撤销上一枚">撤销</button>
+        <button id="clearBtn" class="ghost" title="清空纸面">清空</button>
+        <button id="exportBtn" class="solid">导出 PDF</button>
+      </div>
+    </header>
+    <div class="sheetWrap">
+      <div class="sheet" id="sheet">
+        <canvas id="paper"></canvas>
+        <canvas id="overlay"></canvas>
+        <div class="empty" id="empty">输入文字 → 点击「盖章」→ 在纸面点击落下</div>
+      </div>
+    </div>
+  </main>
+  <aside class="panel">
+    <div class="panelHead">
+      <div class="seal" aria-hidden="true">章</div>
+      <div>
+        <h1>盖章</h1>
+        <p>输入一段字，落A4纸上，导出就是 PDF。</p>
+      </div>
+    </div>
+    <label class="field">
+      <span>输入内容</span>
+      <input id="text" type="text" placeholder="例如 2024.10.11" autocomplete="off" spellcheck="false" />
+    </label>
+    <button id="stampBtn" class="stampBtn">盖章</button>
+    <p class="hint" id="hint" aria-live="polite">输入日期或短语，点「盖章」取章，再点纸面落下；可连续盖多枚。</p>
+    <div class="panelFoot">
+      每次落章都会重新随机笔触，同一句话不会一模一样。<br />
+      Enter 取章 · Esc 取消 · 位置由你点击决定
+    </div>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
